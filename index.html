@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pradyut Dutta | Digital Publishing Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --ink:#0d1b34; --muted:#44546e; --line:#d3dcec;
+  --accent:#2447d4; --accent-ink:#ffffff; --soft:#e3eafb; --mark:#ffd24d;
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0b1424;--card:#121f36;--ink:#e8eefb;--muted:#a8b6d0;--line:#243556;--accent:#8aa8ff;--accent-ink:#0b1424;--soft:#18284a;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0b1424;--card:#121f36;--ink:#e8eefb;--muted:#a8b6d0;--line:#243556;--accent:#8aa8ff;--accent-ink:#0b1424;--soft:#18284a;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.7 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px;flex-wrap:wrap}
+.brand{font:700 1.15rem var(--head);color:var(--ink);text-decoration:none}
+.nav ul{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{font:500 .95rem var(--head);color:var(--muted);text-decoration:none;padding:.35rem 0}
+.nav ul a:hover{color:var(--accent)}
+h1,h2,h3{font-family:var(--head);line-height:1.12;margin:0}
+.hero{padding:clamp(2.5rem,7vw,5.5rem) 0}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.hero h1{font-size:clamp(2.6rem,7vw,4.9rem);font-weight:700;letter-spacing:-.02em}
+.role{font:500 clamp(1.15rem,2.4vw,1.5rem) var(--head);color:var(--accent);margin:.9rem 0 0}
+.lead{max-width:34rem;color:var(--muted);margin:1.1rem 0 1.8rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{font:700 1rem var(--head);padding:.8rem 1.4rem;border-radius:999px;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.btn:hover{transform:translateY(-2px)}
+.photo{position:relative;justify-self:center;width:min(100%,360px);aspect-ratio:1}
+.photo::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:2px dashed var(--accent);border-radius:46% 46% 24px 24px / 38% 38% 24px 24px}
+.photo img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:46% 46% 24px 24px / 38% 38% 24px 24px;background:var(--soft);display:block}
+.photo1 img{position:relative;width:100%;height:100%;object-fit:}
+section.block{padding:clamp(2rem,5vw,3.5rem) 0;border-top:1px solid var(--line)}
+.block .wrap{display:grid;grid-template-columns:220px 1fr;gap:clamp(1rem,4vw,3rem)}
+.block h2{font-size:1.7rem;position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);align-self:start}
+.block h2 span{background:linear-gradient(transparent 62%,var(--mark) 62%);padding:0 .15em}
+@media (prefers-color-scheme:dark){.block h2 span{background:linear-gradient(transparent 62%,#6a5400 62%)}}
+.about p{margin:0 0 1rem;max-width:42rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.skills h3{font-size:1.1rem;margin-bottom:.6rem}
+.skills ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+.skills li{background:var(--soft);border-radius:999px;padding:.25rem .8rem;font-size:.95rem}
+.timeline{list-style:none;margin:0;padding:0 0 0 1.4rem;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 1.8rem}
+.timeline li::before{content:"";position:absolute;left:calc(-1.4rem - 7px);top:.55rem;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.timeline h3{font-size:1.2rem}
+.meta{color:var(--muted);font-size:.95rem;margin:.15rem 0 .5rem}
+.timeline ul{margin:0;padding-left:1.1rem}
+.timeline ul li{padding:0 0 .3rem}
+.timeline ul li::before{display:none}
+.contact dl{display:grid;grid-template-columns:max-content 1fr;gap:.6rem 1.5rem;margin:0 0 1.5rem}
+.contact dt{font:700 1rem var(--head)}
+.contact dd{margin:0}
+footer{border-top:1px solid var(--line);padding:1.6rem 0;color:var(--muted);font-size:.95rem}
+@media (max-width:760px){
+  .hero .wrap,.block .wrap{grid-template-columns:1fr}
+  .photo{order:-1;width:min(70%,280px);margin-bottom:1rem}
+  .block h2{position:static}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero .wrap>*{animation:rise .7s ease both}.hero .wrap>*:nth-child(2){animation-delay:.12s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+@media print{header.nav,body::before{display:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+<div class="wrap">
+  <a class="brand" href="#top" id="brand">
+</a>
+  <nav aria-label="Main">
+<ul>
+    <li>
+<a href="#about">About</a>
+</li>
+<li>
+<a href="#skills">Skills</a>
+</li>
+    <li>
+<a href="#experience">Experience</a>
+</li>
+<li>
+<a href="#education">Education</a>
+</li>
+    <li>
+<a href="#contact">Contact</a>
+</li>
+  </ul>
+</nav>
+</div>
+</header>
+
+<main id="top">
+<section class="hero">
+<div class="wrap">
+  <div>
+    <h1 id="name">
+</h1>
+    <p class="role" id="role">
+</p>
+  <div class="photo1">
+  	<img id="photo" src="img/Digital Publishing Study Suite-2.png" width="560" height="560" alt="">
+</div>
+    <p class="lead" id="tagline">
+</p>
+    <div class="btns">
+<a class="btn primary" id="mail" href="#contact">Get in touch</a>
+  <div class="photo1">
+  	<img id="photo" src="img/AI-Powered Digital Learning Hero.png" width="560" height="560" alt="">
+</div>
+<a class="btn ghost" id="resume" href="">Download resume</a>
+</div>
+  </div>
+  <div class="photo">
+  	<img id="photo" src="img/Professional Portrait with Blue Lanyard.png" width="560" height="560" alt="">
+</div>
+</div>
+</section>
+
+<section class="block about" id="about">
+<div class="wrap">
+<h2>
+<span>About</span>
+</h2>
+<div id="aboutText">
+</div>
+</div>
+</section>
+<section class="block" id="skills">
+<div class="wrap">
+<h2>
+<span>Skills</span>
+</h2>
+<div class="skills" id="skillList">
+</div>
+</div>
+</section>
+<section class="block" id="experience">
+<div class="wrap">
+<h2>
+<span>Experience</span>
+</h2>
+<ol class="timeline" id="expList">
+</ol>
+</div>
+</section>
+<section class="block" id="education">
+<div class="wrap">
+<h2>
+<span>Education</span>
+</h2>
+<ol class="timeline" id="eduList">
+</ol>
+</div>
+</section>
+<section class="block contact" id="contact">
+<div class="wrap">
+<h2>
+<span>Contact</span>
+</h2>
+  <div>
+<p id="contactLead">
+</p>
+<dl id="contactList">
+</dl>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap" id="foot">
+</div>
+</footer>
+
+<script>
+/* ===== EDIT YOUR CONTENT HERE (or send me your resume and I will fill it in) ===== */
+const SITE = {
+  name: "Pradyut Dutta",
+  role: "Digital Publishing: EPUB, XML & Accessibility Specialist",
+  tagline: "More than 19 years of building accessible EPUB files, clean XML and structured documents for publishing clients. Open to remote work worldwide.",
+  resumeUrl: "",            // paste a link to your resume PDF here to show the Download button
+  about: [
+    "I am a digital publishing and data conversion professional with more than 19 years of hands-on experience in EPUB production, XML conversion, accessible e-book creation and structured document workflows.",
+    "I manage end-to-end publishing pipelines, hold every file to strict quality and accessibility standards, train team members, and deliver complex projects on schedule. I am looking for remote roles in digital publishing, accessibility, e-book production and content conversion.",
+    "I have handled multilingual publishing projects in English, Spanish, Swedish, Norwegian, Finnish, Dutch and Portuguese. This is document handling and processing, not language fluency."
+  ],
+  skills: [
+    { group: "Digital publishing", items: ["EPUB 2", "EPUB 3", "Accessible EPUB", "E-book production", "DAISY / DTBook"] },
+    { group: "XML and structured content", items: ["XML conversion", "XML tagging", "DTD-based workflows", "HTML"] },
+    { group: "Accessibility", items: ["Accessible EPUB", "Image descriptions and alt text", "DAISY standards"] },
+    { group: "Document processing", items: ["PDF processing", "Document styling and formatting", "Data conversion"] },
+    { group: "Project support", items: ["Production coordination", "Quality checking", "Employee training", "File management"] },
+    { group: "Tools", items: ["Microsoft Word (advanced)", "Microsoft Office", "Structured document tools"] }
+  ],
+  experience: [
+    { title: "Project Assistant, Digital Publishing and Production", org: "Technofunad, Kolkata, India", period: "March 2010 to present",
+      points: ["Lead and support end-to-end EPUB 2 and EPUB 3 production workflows for client publishing projects.",
+        "Create accessible EPUB files that meet accessibility standards, with image descriptions and structured navigation.",
+        "Convert and tag XML according to client-specific DTDs and publishing specifications.",
+        "Work extensively with DTBook and DAISY formats for accessible digital content.",
+        "Coordinate production schedules, monitor quality and make sure client requirements are met.",
+        "Train and guide team members on production processes, quality standards and tools.",
+        "Handle PDF processing, document styling, data conversion and multilingual content preparation."] },
+    { title: "Data Conversion Operator", org: "Xcaliber Infotech, Kolkata, India", period: "2008 to 2014",
+      points: ["Converted source documents into structured XML following project-specific guidelines.",
+        "Performed XML tagging, EPUB conversion and HTML processing for digital publishing projects.",
+        "Ran thorough quality checks for accuracy, consistency and compliance with client standards.",
+        "Supported large-volume data conversion and document processing workflows."] },
+    { title: "MIS Executive, Vodafone Project", org: "PASPA, Kolkata, India", period: "1 year",
+      points: ["Managed MIS reporting and data processing for Vodafone SIM-related project operations."] }
+  ],
+  education: [
+    { title: "Higher Secondary, Commerce", org: "Netaji Nagar College, Kolkata", period: "2000 to 2001" },
+    { title: "Ongoing professional development", org: "Hands-on work with EPUB 3, accessibility guidelines and structured XML workflows", period: "Continuing" }
+  ],
+  contact: { lead: "Open to remote opportunities worldwide. Send a message about your project or role.",
+    items: [ ["Email", "Pradyut2008@gmail.com", "mailto:Pradyut2008@gmail.com"],   ["Phone", "+91 98365 08549", "tel:+919836508549"], ["Webadress", "github", "tel:+919836508549"], ["Location", "Kolkata, India", ""]] }
+};
+/* ===== END OF CONTENT ===== */
+
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+document.title = SITE.name + " | " + SITE.role;
+$("brand").textContent = SITE.name; $("name").textContent = SITE.name;
+$("role").textContent = SITE.role; $("tagline").textContent = SITE.tagline;
+$("photo").alt = "Portrait of " + SITE.name;
+const email = SITE.contact.items.find(i => i[0] === "Email");
+if (email && email[2]) $("mail").href = email[2];
+if (SITE.resumeUrl) { $("resume").href = SITE.resumeUrl; $("resume").hidden = false; }
+SITE.about.forEach(p => $("aboutText").appendChild(el("p", p)));
+SITE.skills.forEach(g => { const d = el("div"); d.appendChild(el("h3", g.group)); const u = el("ul"); g.items.forEach(i => u.appendChild(el("li", i))); d.appendChild(u); $("skillList").appendChild(d); });
+const timeline = (list, target) => list.forEach(x => {
+  const li = el("li"); li.appendChild(el("h3", x.title)); li.appendChild(el("p", x.org + " | " + x.period, "meta"));
+  if (x.points) { const u = el("ul"); x.points.forEach(p => u.appendChild(el("li", p))); li.appendChild(u); }
+  $(target).appendChild(li);
+});
+timeline(SITE.experience, "expList"); timeline(SITE.education, "eduList");
+$("contactLead").textContent = SITE.contact.lead;
+SITE.contact.items.forEach(([k, v, href]) => { $("contactList").appendChild(el("dt", k)); const dd = el("dd");
+  if (href) { const a = el("a", v); a.href = href; dd.appendChild(a); } else dd.textContent = v; $("contactList").appendChild(dd); });
+$("foot").textContent = "\u00A9 " + new Date().getFullYear() + " " + SITE.name;
+</script>
+</body>
+</html>
